@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hymnal - Topical Index</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#650000",
+                        "inverse-primary": "#c1c6d7",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#8f0f07",
+                        "background": "#f9f9ff",
+                        "surface-tint": "#585e6c",
+                        "primary": "#030813",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#d8c3a9",
+                        "primary-container": "#1a202c",
+                        "secondary-fixed": "#ffdad4",
+                        "on-tertiary-fixed-variant": "#524531",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#414754",
+                        "primary-fixed-dim": "#c1c6d7",
+                        "on-primary-fixed": "#161c27",
+                        "on-error-container": "#93000a",
+                        "surface": "#f9f9ff",
+                        "on-surface-variant": "#45474c",
+                        "surface-container-high": "#dee8ff",
+                        "on-background": "#111c2c",
+                        "surface-container-highest": "#d8e3fa",
+                        "secondary-container": "#fe624e",
+                        "inverse-surface": "#263142",
+                        "outline-variant": "#c6c6cc",
+                        "tertiary": "#0e0700",
+                        "surface-container": "#e7eeff",
+                        "surface-container-low": "#f0f3ff",
+                        "on-secondary-fixed": "#410000",
+                        "tertiary-fixed": "#f5dfc4",
+                        "surface-dim": "#cfdaf1",
+                        "tertiary-container": "#291e0d",
+                        "secondary": "#b22b1d",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "on-tertiary-fixed": "#241a09",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#dde2f3",
+                        "on-tertiary-container": "#96856d",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#828796",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "outline": "#76777c",
+                        "on-surface": "#111c2c",
+                        "surface-variant": "#d8e3fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "1rem",
+                        "stack-md": "1.5rem",
+                        "stack-sm": "0.5rem",
+                        "stack-lg": "3rem",
+                        "margin-mobile": "1.25rem",
+                        "margin-desktop": "2.5rem"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter", "sans-serif"],
+                        "hymn-title": ["Source Serif 4", "serif"],
+                        "lyric-chorus": ["Source Serif 4", "serif"],
+                        "hymn-title-mobile": ["Source Serif 4", "serif"],
+                        "lyric-stanza": ["Source Serif 4", "serif"],
+                        "nav-main": ["Inter", "sans-serif"],
+                        "hymn-number": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "hymn-title": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "lyric-chorus": ["20px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "hymn-title-mobile": ["24px", {"lineHeight": "30px", "fontWeight": "700"}],
+                        "lyric-stanza": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "nav-main": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "hymn-number": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant">
+<div class="flex justify-between items-center px-margin-mobile h-16 w-full max-w-[720px] mx-auto">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-low transition-colors duration-100 active:scale-95 text-primary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-hymn-title-mobile text-hymn-title-mobile text-primary">Hymnal</h1>
+</div>
+<button class="p-2 hover:bg-surface-container-low transition-colors duration-100 active:scale-95 text-primary">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-margin-mobile w-full max-w-[720px] mx-auto min-h-screen">
+<!-- Header Section -->
+<header class="mb-stack-md py-4">
+<h2 class="font-hymn-title-mobile text-hymn-title-mobile text-primary mb-2">Topical Index</h2>
+<p class="font-nav-main text-on-surface-variant">Find hymns organized by liturgical season and theme.</p>
+</header>
+<!-- Search/Filter Micro-interaction -->
+<div class="mb-stack-lg">
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline px-4 py-3 rounded-DEFAULT focus:outline-none focus:border-2 focus:border-primary font-nav-main text-on-surface" placeholder="Filter topics..." type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-3 text-on-surface-variant" data-icon="filter_list">filter_list</span>
+</div>
+</div>
+<!-- Topic Grid/List -->
+<section class="space-y-4">
+<!-- Category: Praise & Worship -->
+<div class="border border-outline-variant bg-surface-container-lowest rounded-DEFAULT overflow-hidden">
+<div class="px-4 py-3 bg-surface-container flex items-center justify-between cursor-pointer group" onclick="toggleSection('praise')">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="font-nav-main text-primary font-bold">Praise &amp; Worship</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-transform duration-200" data-icon="expand_more" id="icon-praise">expand_more</span>
+</div>
+<div class="divide-y divide-outline-variant" id="content-praise">
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-hymn-number text-hymn-number text-secondary">SECTION 101–124</span>
+<span class="font-nav-main text-on-surface">God the Father</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-hymn-number text-hymn-number text-secondary">SECTION 125–150</span>
+<span class="font-nav-main text-on-surface">Creation &amp; Providence</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Category: Time of Day -->
+<div class="border border-outline-variant bg-surface-container-lowest rounded-DEFAULT overflow-hidden">
+<div class="px-4 py-3 bg-surface-container flex items-center justify-between cursor-pointer group" onclick="toggleSection('time')">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="schedule">schedule</span>
+<h3 class="font-nav-main text-primary font-bold">Time of Day</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-transform duration-200" data-icon="expand_more" id="icon-time">expand_more</span>
+</div>
+<div class="divide-y divide-outline-variant" id="content-time">
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant" data-icon="wb_sunny">wb_sunny</span>
+<div class="flex flex-col">
+<span class="font-nav-main text-on-surface">Morning Hymns</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">12 HYMNS</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant" data-icon="dark_mode">dark_mode</span>
+<div class="flex flex-col">
+<span class="font-nav-main text-on-surface">Evening Hymns</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">8 HYMNS</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Category: Comfort & Peace -->
+<div class="border border-outline-variant bg-surface-container-lowest rounded-DEFAULT overflow-hidden">
+<div class="px-4 py-3 bg-surface-container flex items-center justify-between cursor-pointer group" onclick="toggleSection('comfort')">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="spa">spa</span>
+<h3 class="font-nav-main text-primary font-bold">Comfort &amp; Peace</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-transform duration-200" data-icon="expand_more" id="icon-comfort">expand_more</span>
+</div>
+<div class="divide-y divide-outline-variant" id="content-comfort">
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-nav-main text-on-surface">Trials &amp; Suffering</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">PSALMS OF LAMENT</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-nav-main text-on-surface">Trust &amp; Guidance</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">THE GOOD SHEPHERD</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Category: Christian Year -->
+<div class="border border-outline-variant bg-surface-container-lowest rounded-DEFAULT overflow-hidden">
+<div class="px-4 py-3 bg-surface-container flex items-center justify-between cursor-pointer group" onclick="toggleSection('year')">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="event_note">event_note</span>
+<h3 class="font-nav-main text-primary font-bold">Christian Year</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-transform duration-200" data-icon="expand_more" id="icon-year">expand_more</span>
+</div>
+<div class="divide-y divide-outline-variant" id="content-year">
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-nav-main text-on-surface">Advent &amp; Christmas</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-nav-main text-on-surface">Lent &amp; Passiontide</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-nav-main text-on-surface">Easter &amp; Ascension</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Aesthetic Imagery Component -->
+<section class="mt-stack-lg border border-outline-variant overflow-hidden rounded-DEFAULT">
+<div class="h-48 w-full bg-surface-container-high relative">
+<img alt="Sacred text" class="w-full h-full object-cover grayscale opacity-60" data-alt="A close-up, high-detail photograph of an open, vintage hymnal with weathered paper and elegant serif musical notation. The lighting is soft and directional, as if from a nearby stained glass window, casting long, gentle shadows. The palette is dominated by warm ivories, charcoal inks, and a hint of deep liturgical red. The mood is one of quiet reverence and historical weight, perfectly matching a minimalist traditional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjedZRLgnbvMblcbWrq_scuaLOnjc_01ekodCev78HlcfeHQk4r6ckDDVhuswLWxTFjCFzZ5-nRHk4KB2zHVVcPiqPIyEQ3PtfBdbamrRVF4WbmhfFrW2kiYdIi1Aia_FG2gnQRiOyApF_MabBJ62SiOilSRmkK2cHN4AMGMk-gOAubIX58r27GtdViK0DDiL_J-M4UTdDE1wCpPKuRA2nYK-5bTAcE7SaKMf3IXYPN1v8w0dHa1ScpvEjtvb22i14e-fKah5Cdkk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent flex items-end p-4">
+<p class="font-lyric-stanza text-white italic text-sm">"Let every heart prepare Him room."</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-margin-mobile bg-surface border-t border-outline-variant z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-opacity pt-1" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-caps text-label-caps">Hymns</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary border-t-2 border-secondary font-bold pt-1" href="#">
+<span class="material-symbols-outlined" data-icon="category" style="font-variation-settings: 'FILL' 1;">category</span>
+<span class="font-label-caps text-label-caps">Topics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-opacity pt-1" href="#">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+<span class="font-label-caps text-label-caps">Favorites</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-opacity pt-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+</nav>
+<script>
+        function toggleSection(id) {
+            const content = document.getElementById('content-' + id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Initialize sections as expanded for utility
+        document.addEventListener('DOMContentLoaded', () => {
+            // No action needed if we want them open by default
+        });
+    </script>
+</body></html>

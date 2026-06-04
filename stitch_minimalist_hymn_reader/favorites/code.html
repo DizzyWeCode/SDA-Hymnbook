@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#650000",
+                    "inverse-primary": "#c1c6d7",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#8f0f07",
+                    "background": "#f9f9ff",
+                    "surface-tint": "#585e6c",
+                    "primary": "#030813",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#d8c3a9",
+                    "primary-container": "#1a202c",
+                    "secondary-fixed": "#ffdad4",
+                    "on-tertiary-fixed-variant": "#524531",
+                    "inverse-on-surface": "#ebf1ff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#414754",
+                    "primary-fixed-dim": "#c1c6d7",
+                    "on-primary-fixed": "#161c27",
+                    "on-error-container": "#93000a",
+                    "surface": "#f9f9ff",
+                    "on-surface-variant": "#45474c",
+                    "surface-container-high": "#dee8ff",
+                    "on-background": "#111c2c",
+                    "surface-container-highest": "#d8e3fa",
+                    "secondary-container": "#fe624e",
+                    "inverse-surface": "#263142",
+                    "outline-variant": "#c6c6cc",
+                    "tertiary": "#0e0700",
+                    "surface-container": "#e7eeff",
+                    "surface-container-low": "#f0f3ff",
+                    "on-secondary-fixed": "#410000",
+                    "tertiary-fixed": "#f5dfc4",
+                    "surface-dim": "#cfdaf1",
+                    "tertiary-container": "#291e0d",
+                    "secondary": "#b22b1d",
+                    "secondary-fixed-dim": "#ffb4a8",
+                    "on-tertiary-fixed": "#241a09",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#dde2f3",
+                    "on-tertiary-container": "#96856d",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#828796",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "outline": "#76777c",
+                    "on-surface": "#111c2c",
+                    "surface-variant": "#d8e3fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "1rem",
+                    "stack-md": "1.5rem",
+                    "stack-sm": "0.5rem",
+                    "stack-lg": "3rem",
+                    "margin-mobile": "1.25rem",
+                    "margin-desktop": "2.5rem"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter", "sans-serif"],
+                    "hymn-title": ["'Source Serif 4'", "serif"],
+                    "lyric-chorus": ["'Source Serif 4'", "serif"],
+                    "hymn-title-mobile": ["'Source Serif 4'", "serif"],
+                    "lyric-stanza": ["'Source Serif 4'", "serif"],
+                    "nav-main": ["Inter", "sans-serif"],
+                    "hymn-number": ["Inter", "sans-serif"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "hymn-title": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "lyric-chorus": ["20px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "hymn-title-mobile": ["24px", {"lineHeight": "30px", "fontWeight": "700"}],
+                    "lyric-stanza": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "nav-main": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "hymn-number": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-nav-main">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant">
+<div class="flex justify-between items-center px-margin-mobile h-16 w-full max-w-[720px] mx-auto">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-low transition-colors duration-100 active:scale-95">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</button>
+<h1 class="font-hymn-title-mobile text-hymn-title-mobile text-primary">Favorites</h1>
+</div>
+<button class="p-2 hover:bg-surface-container-low transition-colors duration-100 active:scale-95">
+<span class="material-symbols-outlined text-primary" data-icon="search">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-16 mb-16 w-full max-w-[720px] mx-auto">
+<!-- Local Storage Context Banner (Subtle indication of local storage) -->
+<div class="px-margin-mobile py-4 bg-surface-container-lowest border-b border-outline-variant flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="info">info</span>
+<p class="text-on-surface-variant font-label-caps text-[11px] uppercase tracking-wider">Saved locally on this device</p>
+</div>
+<!-- Favorites List -->
+<section class="divide-y divide-outline-variant">
+<!-- Hymn Row 1 -->
+<div class="group flex items-center px-margin-mobile py-4 hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-12 flex-shrink-0">
+<span class="font-hymn-number text-hymn-number text-secondary">042</span>
+</div>
+<div class="flex-grow min-w-0">
+<h2 class="font-nav-main text-nav-main text-on-surface truncate">Great Is Thy Faithfulness</h2>
+<p class="font-label-caps text-[12px] text-on-surface-variant uppercase tracking-tight mt-0.5">Thomas O. Chisholm</p>
+</div>
+<button aria-label="Remove from favorites" class="ml-4 p-2 text-secondary hover:bg-surface-container-high rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="bookmark" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+<!-- Hymn Row 2 -->
+<div class="group flex items-center px-margin-mobile py-4 hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-12 flex-shrink-0">
+<span class="font-hymn-number text-hymn-number text-secondary">108</span>
+</div>
+<div class="flex-grow min-w-0">
+<h2 class="font-nav-main text-nav-main text-on-surface truncate">How Great Thou Art</h2>
+<p class="font-label-caps text-[12px] text-on-surface-variant uppercase tracking-tight mt-0.5">Carl Boberg</p>
+</div>
+<button aria-label="Remove from favorites" class="ml-4 p-2 text-secondary hover:bg-surface-container-high rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="bookmark" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+<!-- Hymn Row 3 -->
+<div class="group flex items-center px-margin-mobile py-4 hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-12 flex-shrink-0">
+<span class="font-hymn-number text-hymn-number text-secondary">015</span>
+</div>
+<div class="flex-grow min-w-0">
+<h2 class="font-nav-main text-nav-main text-on-surface truncate">Abide With Me</h2>
+<p class="font-label-caps text-[12px] text-on-surface-variant uppercase tracking-tight mt-0.5">Henry Francis Lyte</p>
+</div>
+<button aria-label="Remove from favorites" class="ml-4 p-2 text-secondary hover:bg-surface-container-high rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="bookmark" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+<!-- Hymn Row 4 -->
+<div class="group flex items-center px-margin-mobile py-4 hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-12 flex-shrink-0">
+<span class="font-hymn-number text-hymn-number text-secondary">245</span>
+</div>
+<div class="flex-grow min-w-0">
+<h2 class="font-nav-main text-nav-main text-on-surface truncate">Be Thou My Vision</h2>
+<p class="font-label-caps text-[12px] text-on-surface-variant uppercase tracking-tight mt-0.5">Irish Traditional</p>
+</div>
+<button aria-label="Remove from favorites" class="ml-4 p-2 text-secondary hover:bg-surface-container-high rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="bookmark" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+<!-- Empty State Illustration Placeholder (Only visible if list is empty, hidden for this demo) -->
+<div class="hidden flex-col items-center justify-center py-24 px-margin-mobile text-center" id="empty-state">
+<div class="w-20 h-20 bg-surface-container-low rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-outline text-4xl" data-icon="bookmark_add">bookmark_add</span>
+</div>
+<h3 class="font-hymn-title-mobile text-hymn-title-mobile text-primary mb-2">No bookmarks yet</h3>
+<p class="text-on-surface-variant max-w-[280px] leading-relaxed">Your favorite hymns will appear here for quick access even when offline.</p>
+<button class="mt-8 px-6 py-3 bg-primary text-on-primary font-label-caps rounded-lg hover:bg-on-primary-container transition-colors">
+                    Browse Hymns
+                </button>
+</div>
+</section>
+<!-- Aesthetic Divider & End of List -->
+<div class="flex items-center justify-center py-12">
+<div class="h-[1px] w-8 bg-outline-variant"></div>
+<div class="mx-4 text-outline text-[10px] font-label-caps uppercase tracking-[0.2em]">Soli Deo Gloria</div>
+<div class="h-[1px] w-8 bg-outline-variant"></div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-margin-mobile bg-surface border-t border-outline-variant z-50">
+<!-- Hymns (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-1 hover:text-primary transition-opacity tap:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-caps text-label-caps mt-1">Hymns</span>
+</a>
+<!-- Favorites (Active) -->
+<a class="flex flex-col items-center justify-center text-secondary border-t-2 border-secondary pt-1 hover:text-primary transition-opacity tap:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="bookmark" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+<span class="font-label-caps text-label-caps mt-1">Favorites</span>
+</a>
+<!-- Settings (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-1 hover:text-primary transition-opacity tap:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-caps text-label-caps mt-1">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction: Toggle Bookmark state (visual only)
+        document.querySelectorAll('button[aria-label="Remove from favorites"]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const icon = btn.querySelector('.material-symbols-outlined');
+                const row = btn.closest('.group');
+                
+                // Toggle visual state
+                if (icon.getAttribute('data-weight') === 'fill') {
+                    icon.style.fontVariationSettings = "'FILL' 0";
+                    icon.setAttribute('data-weight', 'outline');
+                    btn.classList.replace('text-secondary', 'text-outline');
+                    
+                    // Optional: Row fade out for deletion effect
+                    row.style.opacity = '0.4';
+                    row.style.transition = 'all 0.5s ease';
+                } else {
+                    icon.style.fontVariationSettings = "'FILL' 1";
+                    icon.setAttribute('data-weight', 'fill');
+                    btn.classList.replace('text-outline', 'text-secondary');
+                    row.style.opacity = '1';
+                }
+            });
+        });
+
+        // Search Click Simulation
+        document.querySelector('button .material-symbols-outlined[data-icon="search"]').parentElement.addEventListener('click', () => {
+            console.log('Search triggered');
+        });
+    </script>
+</body></html>

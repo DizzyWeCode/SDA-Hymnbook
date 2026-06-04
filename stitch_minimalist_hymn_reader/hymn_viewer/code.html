@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#650000",
+                    "inverse-primary": "#c1c6d7",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#8f0f07",
+                    "background": "#f9f9ff",
+                    "surface-tint": "#585e6c",
+                    "primary": "#030813",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#d8c3a9",
+                    "primary-container": "#1a202c",
+                    "secondary-fixed": "#ffdad4",
+                    "on-tertiary-fixed-variant": "#524531",
+                    "inverse-on-surface": "#ebf1ff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#414754",
+                    "primary-fixed-dim": "#c1c6d7",
+                    "on-primary-fixed": "#161c27",
+                    "on-error-container": "#93000a",
+                    "surface": "#f9f9ff",
+                    "on-surface-variant": "#45474c",
+                    "surface-container-high": "#dee8ff",
+                    "on-background": "#111c2c",
+                    "surface-container-highest": "#d8e3fa",
+                    "secondary-container": "#fe624e",
+                    "inverse-surface": "#263142",
+                    "outline-variant": "#c6c6cc",
+                    "tertiary": "#0e0700",
+                    "surface-container": "#e7eeff",
+                    "surface-container-low": "#f0f3ff",
+                    "on-secondary-fixed": "#410000",
+                    "tertiary-fixed": "#f5dfc4",
+                    "surface-dim": "#cfdaf1",
+                    "tertiary-container": "#291e0d",
+                    "secondary": "#b22b1d",
+                    "secondary-fixed-dim": "#ffb4a8",
+                    "on-tertiary-fixed": "#241a09",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#dde2f3",
+                    "on-tertiary-container": "#96856d",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#828796",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "outline": "#76777c",
+                    "on-surface": "#111c2c",
+                    "surface-variant": "#d8e3fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "1rem",
+                    "stack-md": "1.5rem",
+                    "stack-sm": "0.5rem",
+                    "stack-lg": "3rem",
+                    "margin-mobile": "1.25rem",
+                    "margin-desktop": "2.5rem"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter", "sans-serif"],
+                    "hymn-title": ["Source Serif 4", "serif"],
+                    "lyric-chorus": ["Source Serif 4", "serif"],
+                    "hymn-title-mobile": ["Source Serif 4", "serif"],
+                    "lyric-stanza": ["Source Serif 4", "serif"],
+                    "nav-main": ["Inter", "sans-serif"],
+                    "hymn-number": ["Inter", "sans-serif"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "hymn-title": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "lyric-chorus": ["20px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "hymn-title-mobile": ["24px", {"lineHeight": "30px", "fontWeight": "700"}],
+                    "lyric-stanza": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "nav-main": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "hymn-number": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #FDFCF8; /* Custom Ivory for eye strain reduction */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .stanza-active {
+            border-left: 2px solid #b22b1d;
+            padding-left: 1.5rem;
+            margin-left: -1.625rem;
+        }
+        /* Custom scrollbar for subtle aesthetic */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d8e3fa; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface antialiased transition-colors duration-300">
+<!-- Top Navigation Bar (JSON Component Implementation) -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-background border-b border-outline-variant dark:border-outline flat no shadows h-16">
+<div class="flex justify-between items-center px-margin-mobile h-16 w-full max-w-[720px] mx-auto">
+<div class="flex items-center gap-4">
+<button aria-label="Close" class="hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors p-2 rounded-lg press:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">close</span>
+</button>
+<div class="flex flex-col">
+<span class="font-hymn-number text-hymn-number text-secondary uppercase tracking-widest">Hymn 243</span>
+<h1 class="font-hymn-title-mobile text-hymn-title-mobile text-primary dark:text-primary-fixed leading-none">Abide with Me</h1>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors p-2 rounded-lg" id="fontSizeToggle" title="Adjust Text Size">
+<span class="material-symbols-outlined text-on-surface-variant">format_size</span>
+</button>
+<button class="hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors p-2 rounded-lg" id="bookmarkBtn" title="Add to Favorites">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-margin-mobile max-w-[720px] mx-auto min-h-screen">
+<!-- Lyric Content Container -->
+<article class="space-y-stack-lg transition-all duration-300" id="hymnContent">
+<!-- Stanza 1 -->
+<section class="stanza">
+<div class="flex flex-col space-y-stack-sm">
+<span class="font-hymn-number text-hymn-number text-outline mb-1">1</span>
+<p class="font-lyric-stanza text-lyric-stanza leading-relaxed">
+                        Abide with me; fast falls the eventide;<br/>
+                        The darkness deepens; Lord, with me abide;<br/>
+                        When other helpers fail and comforts flee,<br/>
+                        Help of the helpless, oh, abide with me.
+                    </p>
+</div>
+</section>
+<!-- Stanza 2 -->
+<section class="stanza">
+<div class="flex flex-col space-y-stack-sm">
+<span class="font-hymn-number text-hymn-number text-outline mb-1">2</span>
+<p class="font-lyric-stanza text-lyric-stanza leading-relaxed">
+                        Swift to its close ebbs out life’s little day;<br/>
+                        Earth’s joys grow dim, its glories pass away;<br/>
+                        Change and decay in all around I see—<br/>
+                        O Thou who changest not, abide with me.
+                    </p>
+</div>
+</section>
+<!-- Stanza 3 (Chorus/Key Verse Styling) -->
+<section class="stanza py-4 border-l-2 border-secondary-fixed-dim pl-6 ml-[-1.5rem]">
+<div class="flex flex-col space-y-stack-sm">
+<span class="font-hymn-number text-hymn-number text-secondary mb-1">CHORUS</span>
+<p class="font-lyric-chorus text-lyric-chorus leading-relaxed italic">
+                        I need Thy presence every passing hour;<br/>
+                        What but Thy grace can foil the tempter’s pow’r?<br/>
+                        Who, like Thyself, my guide and stay can be?<br/>
+                        Through cloud and sunshine, Lord, abide with me.
+                    </p>
+</div>
+</section>
+<!-- Stanza 4 -->
+<section class="stanza">
+<div class="flex flex-col space-y-stack-sm">
+<span class="font-hymn-number text-hymn-number text-outline mb-1">3</span>
+<p class="font-lyric-stanza text-lyric-stanza leading-relaxed">
+                        I fear no foe, with Thee at hand to bless;<br/>
+                        Ills have no weight, and tears no bitterness;<br/>
+                        Where is death’s sting? Where, grave, thy victory?<br/>
+                        I triumph still, if Thou abide with me.
+                    </p>
+</div>
+</section>
+<!-- Stanza 5 -->
+<section class="stanza">
+<div class="flex flex-col space-y-stack-sm">
+<span class="font-hymn-number text-hymn-number text-outline mb-1">4</span>
+<p class="font-lyric-stanza text-lyric-stanza leading-relaxed">
+                        Hold Thou Thy cross before my closing eyes;<br/>
+                        Shine through the gloom and point me to the skies;<br/>
+                        Heav’n’s morning breaks, and earth’s vain shadows flee;<br/>
+                        In life, in death, O Lord, abide with me.
+                    </p>
+</div>
+</section>
+<!-- Amen Section -->
+<section class="pt-8 flex justify-center">
+<p class="font-lyric-chorus text-lyric-chorus text-secondary">Amen.</p>
+</section>
+<!-- Metadata Footer -->
+<footer class="pt-16 border-t border-outline-variant mt-stack-lg space-y-2">
+<p class="font-label-caps text-label-caps text-on-surface-variant">Author: Henry F. Lyte (1847)</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Tune: EVENTIDE (William H. Monk)</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Meter: 10.10.10.10</p>
+</footer>
+</article>
+</main>
+<!-- Reading Progress Indicator (Fixed Bottom) -->
+<div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-surface-container-lowest border border-outline-variant px-4 py-2 rounded-full flex items-center gap-4 opacity-0 transition-opacity duration-500" id="progressIndicator">
+<div class="w-24 h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-0 transition-all duration-200" id="progressBar"></div>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">60% Read</span>
+</div>
+<!-- Quick Navigation (Asymmetric Floating Element) -->
+<div class="fixed bottom-20 right-margin-mobile md:right-auto md:left-[calc(50%+380px)] group">
+<div class="flex flex-col gap-2">
+<button class="w-12 h-12 bg-primary text-on-primary rounded-lg flex items-center justify-center hover:bg-secondary transition-all shadow-sm active:scale-95" title="Next Hymn">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-highest text-on-surface rounded-lg flex items-center justify-center hover:bg-surface-container transition-all shadow-sm active:scale-95" title="Previous Hymn">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+</div>
+</div>
+<script>
+        // Text Size Toggle Logic
+        const fontToggle = document.getElementById('fontSizeToggle');
+        const content = document.getElementById('hymnContent');
+        let currentSize = 1; // 0: Small, 1: Default, 2: Large
+
+        fontToggle.addEventListener('click', () => {
+            currentSize = (currentSize + 1) % 3;
+            if (currentSize === 0) {
+                content.style.fontSize = '0.9em';
+                fontToggle.classList.remove('text-secondary');
+            } else if (currentSize === 1) {
+                content.style.fontSize = '1em';
+                fontToggle.classList.remove('text-secondary');
+            } else {
+                content.style.fontSize = '1.2em';
+                fontToggle.classList.add('text-secondary');
+            }
+        });
+
+        // Bookmark Interaction
+        const bookmarkBtn = document.getElementById('bookmarkBtn');
+        bookmarkBtn.addEventListener('click', () => {
+            const icon = bookmarkBtn.querySelector('.material-symbols-outlined');
+            const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+            
+            if (isFilled) {
+                icon.style.fontVariationSettings = "'FILL' 0";
+                icon.classList.remove('text-secondary');
+            } else {
+                icon.style.fontVariationSettings = "'FILL' 1";
+                icon.classList.add('text-secondary');
+            }
+        });
+
+        // Scroll Progress Logic
+        const progressBar = document.getElementById('progressBar');
+        const progressIndicator = document.getElementById('progressIndicator');
+        const progressText = progressIndicator.querySelector('span');
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            
+            progressBar.style.width = scrolled + "%";
+            progressText.innerText = Math.round(scrolled) + "% Read";
+
+            if (winScroll > 100) {
+                progressIndicator.classList.remove('opacity-0');
+            } else {
+                progressIndicator.classList.add('opacity-0');
+            }
+        });
+
+        // Subtle Hover Interaction for Stanzas
+        const stanzas = document.querySelectorAll('.stanza');
+        stanzas.forEach(stanza => {
+            stanza.addEventListener('click', () => {
+                stanzas.forEach(s => s.classList.remove('stanza-active'));
+                stanza.classList.add('stanza-active');
+            });
+        });
+    </script>
+</body></html>
